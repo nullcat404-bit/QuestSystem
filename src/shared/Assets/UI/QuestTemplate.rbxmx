@@ -1,0 +1,76 @@
+<roblox xmlns:xmime="http://www.w3.org/2005/05/xmlmime" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://www.roblox.com/roblox.xsd" version="4">
+    <Item class="Frame" referent="RBX1">
+        <Properties>
+            <string name="Name">QuestTemplate</string>
+            <Color3 name="BackgroundColor3"><R>0.17647</R><G>0.17647</G><B>0.17647</B></Color3>
+            <float name="BackgroundTransparency">0</float>
+            <int name="BorderSizePixel">0</int>
+            <UDim2 name="Size"><XS>1</XS><XO>-10</XO><YS>0</YS><YO>90</YO></UDim2>
+        </Properties>
+        <Item class="UICorner" referent="RBX2">
+            <Properties>
+                <string name="Name">UICorner</string>
+                <UDim name="CornerRadius"><S>0.08</S><O>0</O></UDim>
+            </Properties>
+        </Item>
+        <Item class="TextLabel" referent="RBX3">
+            <Properties>
+                <string name="Name">TitleLabel</string>
+                <UDim2 name="Position"><XS>0</XS><XO>10</XO><YS>0</YS><YO>5</YO></UDim2>
+                <UDim2 name="Size"><XS>1</XS><XO>-110</XO><YS>0</YS><YO>25</YO></UDim2>
+                <float name="BackgroundTransparency">1</float>
+                <token name="Font">16</token>
+                <string name="Text">Title</string>
+                <Color3 name="TextColor3"><R>1</R><G>1</G><B>1</B></Color3>
+                <float name="TextSize">16</float>
+                <token name="TextXAlignment">0</token>
+            </Properties>
+        </Item>
+        <Item class="TextLabel" referent="RBX4">
+            <Properties>
+                <string name="Name">DescLabel</string>
+                <UDim2 name="Position"><XS>0</XS><XO>10</XO><YS>0</YS><YO>28</YO></UDim2>
+                <UDim2 name="Size"><XS>1</XS><XO>-110</XO><YS>0</YS><YO>35</YO></UDim2>
+                <float name="BackgroundTransparency">1</float>
+                <token name="Font">15</token>
+                <string name="Text">Description</string>
+                <Color3 name="TextColor3"><R>0.70588</R><G>0.70588</G><B>0.70588</B></Color3>
+                <float name="TextSize">12</float>
+                <bool name="TextWrapped">true</bool>
+                <token name="TextXAlignment">0</token>
+            </Properties>
+        </Item>
+        <Item class="TextLabel" referent="RBX5">
+            <Properties>
+                <string name="Name">ProgLabel</string>
+                <UDim2 name="Position"><XS>0</XS><XO>10</XO><YS>0</YS><YO>65</YO></UDim2>
+                <UDim2 name="Size"><XS>1</XS><XO>-110</XO><YS>0</YS><YO>20</YO></UDim2>
+                <float name="BackgroundTransparency">1</float>
+                <token name="Font">17</token>
+                <string name="Text">0 / 10</string>
+                <Color3 name="TextColor3"><R>0.39215</R><G>0.78431</G><B>1</B></Color3>
+                <float name="TextSize">14</float>
+                <token name="TextXAlignment">0</token>
+            </Properties>
+        </Item>
+        <Item class="TextButton" referent="RBX6">
+            <Properties>
+                <string name="Name">ClaimButton</string>
+                <Vector2 name="AnchorPoint"><X>0</X><Y>0.5</Y></Vector2>
+                <UDim2 name="Position"><XS>1</XS><XO>-100</XO><YS>0.5</YS><YO>0</YO></UDim2>
+                <UDim2 name="Size"><XS>0</XS><XO>90</XO><YS>0</YS><YO>40</YO></UDim2>
+                <Color3 name="BackgroundColor3"><R>0.19607</R><G>0.80392</G><B>0.19607</B></Color3>
+                <token name="Font">16</token>
+                <string name="Text">CLAIM</string>
+                <Color3 name="TextColor3"><R>1</R><G>1</G><B>1</B></Color3>
+                <float name="TextSize">12</float>
+            </Properties>
+            <Item class="UICorner" referent="RBX7">
+                <Properties>
+                    <string name="Name">UICorner</string>
+                    <UDim name="CornerRadius"><S>0.2</S><O>0</O></UDim>
+                </Properties>
+            </Item>
+        </Item>
+    </Item>
+</roblox>
