@@ -84,41 +84,41 @@ function InventoryService.AddItem(self: InventoryService, player: Player, itemId
 end
 
 -- // Client Methods
-function InventoryService.Client.GetInventory(self: any, player: Player)
-    local inv = self.Server:GetPlayerInventory(player)
+function InventoryService.Client.GetInventory(_client: typeof(InventoryService.Client), player: Player)
+    local inv = InventoryService:GetPlayerInventory(player)
     return inv and inv.items or {}
 end
 
-function InventoryService.Client.PickupItem(self: any, player: Player, itemId: string, amount: number)
+function InventoryService.Client.PickupItem(_client: typeof(InventoryService.Client), player: Player, itemId: string, amount: number)
     assert(typeof(itemId) == "string", "Invalid itemId type")
     assert(typeof(amount) == "number", "Invalid amount type")
     assert(amount > 0 and math.floor(amount) == amount, "Exploit detectado: amount debe ser entero positivo")
     
-    return self.Server:AddItem(player, itemId, amount)
+    return InventoryService:AddItem(player, itemId, amount)
 end
 
-function InventoryService.Client.DropItem(self: any, player: Player, uuid: string, amount: number)
+function InventoryService.Client.DropItem(_client: typeof(InventoryService.Client), player: Player, uuid: string, amount: number)
     assert(typeof(uuid) == "string", "Invalid uuid type")
     assert(typeof(amount) == "number", "Invalid amount type")
     assert(amount > 0 and math.floor(amount) == amount, "Exploit detectado: amount debe ser entero positivo")
     
-    local inventory = self.Server:GetPlayerInventory(player)
+    local inventory = InventoryService:GetPlayerInventory(player)
     if not inventory then return false end
     
     local success, itemId = inventory:RemoveItem(uuid, amount)
     if success and itemId then
-        self.Server.Client.InventoryUpdated:Fire(player, inventory.items)
-        self.Server:UpdateCharacterTool(player)
+        InventoryService.Client.InventoryUpdated:Fire(player, inventory.items)
+        InventoryService:UpdateCharacterTool(player)
         Knit.GetService("DropService"):SpawnItem(player, itemId, amount)
         return true
     end
     return false
 end
 
-function InventoryService.Client.ToggleEquip(self: any, player: Player, uuid: string)
+function InventoryService.Client.ToggleEquip(_client: typeof(InventoryService.Client), player: Player, uuid: string)
     assert(typeof(uuid) == "string", "Invalid uuid type")
     
-    local inventory = self.Server:GetPlayerInventory(player)
+    local inventory = InventoryService:GetPlayerInventory(player)
     if not inventory then return false end
     
     local targetItem = nil
@@ -138,15 +138,15 @@ function InventoryService.Client.ToggleEquip(self: any, player: Player, uuid: st
         
         local success = inventory:RemoveItem(uuid, 1)
         if success then
-            self.Server.Client.InventoryUpdated:Fire(player, inventory.items)
+            InventoryService.Client.InventoryUpdated:Fire(player, inventory.items)
             return true
         end
         return false
     end
     
     if inventory:ToggleEquip(uuid) then
-        self.Server.Client.InventoryUpdated:Fire(player, inventory.items)
-        self.Server:UpdateCharacterTool(player)
+        InventoryService.Client.InventoryUpdated:Fire(player, inventory.items)
+        InventoryService:UpdateCharacterTool(player)
         return true
     end
     return false

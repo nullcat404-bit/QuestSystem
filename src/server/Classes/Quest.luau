@@ -5,25 +5,19 @@ local QuestConfig = require(ReplicatedStorage.Config.Data.QuestConfig)
 local Quest = {}
 Quest.__index = Quest
 
-type self = {
-    id: string,
-    progress: number,
-    isCompleted: boolean,
-    isClaimed: boolean,
-}
-export type Quest = typeof(setmetatable({} :: self, Quest))
-
-function Quest.new(id: string, savedProgress: number?, savedClaimed: boolean?): Quest
-    local self = setmetatable({} :: any, Quest)
-    self.id = id
-    self.progress = savedProgress or 0
-    self.isClaimed = savedClaimed or false
-    
+function Quest.new(id: string, savedProgress: number?, savedClaimed: boolean?)
+    local progress = savedProgress or 0
     local config = QuestConfig.quests[id]
-    self.isCompleted = config and (self.progress >= config.targetAmount) or false
-    
+    local self = setmetatable({
+        id = id,
+        progress = progress,
+        isCompleted = if config then progress >= config.targetAmount else false,
+        isClaimed = savedClaimed or false,
+    }, Quest)
     return self
 end
+
+export type Quest = typeof(Quest.new(""))
 
 function Quest.AddProgress(self: Quest, amount: number): boolean
     if self.isCompleted or self.isClaimed then return false end

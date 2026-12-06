@@ -4,17 +4,22 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Knit = require(ReplicatedStorage.Packages.Knit)
 local Trove = require(ReplicatedStorage.Packages.Trove)
 
-local HUDController = { Name = "HUDController" }
+local HUDController = {
+    Name = "HUDController",
+    _trove = Trove.new(),
+}
+
+type HUDController = typeof(HUDController)
 
 local CoinsLabel: TextLabel
 
-function HUDController.UpdateCoins(self: any, amount: number)
+function HUDController.UpdateCoins(_self: HUDController, amount: number)
     if CoinsLabel then
         CoinsLabel.Text = tostring(amount)
     end
 end
 
-function HUDController.KnitStart(self: any)
+function HUDController.KnitStart(self: HUDController)
     local playerGui = Players.LocalPlayer:WaitForChild("PlayerGui")
     local questGui = playerGui:WaitForChild("QuestGui", 5) :: ScreenGui
     if questGui then
@@ -33,10 +38,6 @@ function HUDController.KnitStart(self: any)
     QuestService.CoinsUpdated:Connect(function(coins)
         self:UpdateCoins(coins)
     end)
-end
-
-function HUDController.KnitInit(self: any)
-    self._trove = Trove.new()
 end
 
 Knit.CreateController(HUDController)

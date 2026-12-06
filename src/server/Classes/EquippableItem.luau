@@ -2,21 +2,22 @@
 local ServerScriptService = game:GetService("ServerScriptService")
 local ItemClass = require(ServerScriptService.Classes.Item)
 
-local EquippableItem = setmetatable({}, {__index = ItemClass})
+local EquippableItem = {}
 EquippableItem.__index = EquippableItem
 
--- // Types
-export type EquippableItem = typeof(setmetatable({} :: {}, EquippableItem)) & ItemClass.Item
-
 -- // Constructor
-function EquippableItem.new(id: string, amount: number?): EquippableItem
-    local self = setmetatable(ItemClass.new(id, amount) :: any, EquippableItem)
+function EquippableItem.new(id: string, amount: number?)
+    local self = setmetatable({
+        _item = ItemClass.new(id, amount),
+    }, EquippableItem)
     return self
 end
 
+export type EquippableItem = typeof(EquippableItem.new(""))
+
 -- // Public Methods
 function EquippableItem.EquipTo(self: EquippableItem, character: Model)
-    local template = self:_getTemplate()
+    local template = self._item:GetTemplate()
     if not template then return end
     
     local newTool = template:Clone()
@@ -70,7 +71,7 @@ function EquippableItem.EquipTo(self: EquippableItem, character: Model)
     end
     
     newTool.CanBeDropped = false
-    self.object = newTool
+    self._item.object = newTool
     newTool.Parent = character
 end
 

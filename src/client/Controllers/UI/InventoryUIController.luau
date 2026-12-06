@@ -18,9 +18,13 @@ local InventoryConfig = require(ReplicatedStorage.Config.Data.InventoryConfig)
 local SoundUtils = require(ReplicatedStorage.Modules.Utils.SoundUtils)
 
 -- // Controller Definition
-local InventoryUIController = { 
-    Name = "InventoryUIController" 
+local InventoryUIController = {
+    Name = "InventoryUIController",
+    _systemTrove = Trove.new(),
+    _inventoryTrove = Trove.new(),
 }
+
+type InventoryUIController = typeof(InventoryUIController)
 
 -- // Attributes
 local InventoryGui: ScreenGui
@@ -33,7 +37,7 @@ local ActionMenu: Frame
 local SelectedUUID: string? = nil
 
 -- // Methods
-function InventoryUIController.ToggleInventory(self: any)
+function InventoryUIController.ToggleInventory(_self: InventoryUIController)
     MainFrame.Visible = not MainFrame.Visible
     if MainFrame.Visible then
         SoundUtils.PlaySound("rbxassetid://6895079853", 0.5) 
@@ -43,7 +47,7 @@ function InventoryUIController.ToggleInventory(self: any)
     end
 end
 
-function InventoryUIController.RenderInventory(self: any, inventory: {InventoryConfig.UserItem})
+function InventoryUIController.RenderInventory(self: InventoryUIController, inventory: {InventoryConfig.UserItem})
     self._inventoryTrove:Clean()
     
     for _, itemData in ipairs(inventory) do
@@ -59,7 +63,7 @@ function InventoryUIController.RenderInventory(self: any, inventory: {InventoryC
 end
 
 -- // Knit Lifecycle
-function InventoryUIController.KnitStart(self: any)
+function InventoryUIController.KnitStart(self: InventoryUIController)
     local playerGui = Players.LocalPlayer:WaitForChild("PlayerGui")
     
     InventoryGui = playerGui:WaitForChild("InventoryGui") :: ScreenGui
@@ -128,11 +132,6 @@ function InventoryUIController.KnitStart(self: any)
     InventoryService.InventoryUpdated:Connect(function(inv)
         self:RenderInventory(inv)
     end)
-end
-
-function InventoryUIController.KnitInit(self: any)
-    self._systemTrove = Trove.new()
-    self._inventoryTrove = Trove.new()
 end
 
 Knit.CreateController(InventoryUIController)

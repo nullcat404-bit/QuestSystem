@@ -15,14 +15,6 @@ local InventoryConfig = require(ReplicatedStorage.Config.Data.InventoryConfig)
 local InventorySlot = {}
 InventorySlot.__index = InventorySlot
 
--- // Types
-type self = {
-    Instance: ImageButton,
-    ItemData: InventoryConfig.UserItem,
-    _trove: typeof(Trove.new()),
-}
-export type InventorySlot = typeof(setmetatable({} :: self, InventorySlot))
-
 -- // Internal Methods
 local function setupViewportItem(viewportFrame: ViewportFrame, modelTemplate: Instance)
     viewportFrame:ClearAllChildren()
@@ -75,15 +67,16 @@ local function setupViewportItem(viewportFrame: ViewportFrame, modelTemplate: In
 end
 
 -- // Constructor
-function InventorySlot.new(template: ImageButton, itemData: InventoryConfig.UserItem, parent: Instance): InventorySlot
-    local self = setmetatable({} :: any, InventorySlot)
-    self._trove = Trove.new()
-    self.ItemData = itemData
+function InventorySlot.new(template: ImageButton, itemData: InventoryConfig.UserItem, parent: Instance)
+    local self = setmetatable({
+        Instance = template:Clone(),
+        ItemData = itemData,
+        _trove = Trove.new(),
+    }, InventorySlot)
     
     local staticInfo = InventoryConfig.items[itemData.id]
     local visualInfo = ItemVisuals.items[itemData.id]
     
-    self.Instance = template:Clone()
     self.Instance.Name = itemData.uuid
     self.Instance.Visible = true
     
@@ -132,6 +125,8 @@ function InventorySlot.new(template: ImageButton, itemData: InventoryConfig.User
     
     return self
 end
+
+export type InventorySlot = typeof(InventorySlot.new(Instance.new("ImageButton"), {} :: InventoryConfig.UserItem, Instance.new("Frame")))
 
 -- // Methods
 function InventorySlot.BindClick(self: InventorySlot, actionMenu: Frame, callback: (string) -> ())

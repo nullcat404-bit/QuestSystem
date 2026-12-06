@@ -8,22 +8,24 @@ local SoundUtils = require(ReplicatedStorage.Modules.Utils.SoundUtils)
 local QuestCard = {}
 QuestCard.__index = QuestCard
 
-type self = {
-    Instance: Frame,
-    QuestData: any,
-    _trove: typeof(Trove.new()),
+-- Datos de una misión tal como los envía QuestService (Quest.Serialize).
+export type QuestSnapshot = {
+    id: string,
+    progress: number,
+    isCompleted: boolean,
+    isClaimed: boolean,
 }
-export type QuestCard = typeof(setmetatable({} :: self, QuestCard))
 
-function QuestCard.new(template: Frame, questData: any, parent: Instance, claimCallback: (string) -> ()): QuestCard
-    local self = setmetatable({} :: any, QuestCard)
-    self._trove = Trove.new()
-    self.QuestData = questData
+function QuestCard.new(template: Frame, questData: QuestSnapshot, parent: Instance, claimCallback: (string) -> ())
+    local self = setmetatable({
+        Instance = template:Clone(),
+        QuestData = questData,
+        _trove = Trove.new(),
+    }, QuestCard)
     
     local config = QuestConfig.quests[questData.id]
     local visual = QuestVisuals.quests[questData.id]
     
-    self.Instance = template:Clone()
     self.Instance.Name = questData.id
     self.Instance.Visible = true
     
@@ -59,6 +61,8 @@ function QuestCard.new(template: Frame, questData: any, parent: Instance, claimC
     self._trove:Add(self.Instance)
     return self
 end
+
+export type QuestCard = typeof(QuestCard.new(Instance.new("Frame"), {} :: QuestSnapshot, Instance.new("Frame"), function(_questId: string) end))
 
 function QuestCard.Destroy(self: QuestCard)
     self._trove:Clean()

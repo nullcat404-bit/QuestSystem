@@ -18,7 +18,14 @@ local QuestVisuals = require(ReplicatedStorage.Config.Visuals.QuestVisuals)
 local SoundUtils = require(ReplicatedStorage.Modules.Utils.SoundUtils)
 
 -- // Controller Definition
-local QuestUIController = { Name = "QuestUIController" }
+local QuestUIController = {
+    Name = "QuestUIController",
+    _systemTrove = Trove.new(),
+    _cardsTrove = Trove.new(),
+    _trackerTrove = Trove.new(),
+}
+
+type QuestUIController = typeof(QuestUIController)
 
 -- // Attributes
 local QuestGui: ScreenGui
@@ -30,12 +37,12 @@ local TrackerTemplate: Frame
 local OpenQuestButton: TextButton
 
 -- // Methods
-function QuestUIController.ToggleUI(self: any)
+function QuestUIController.ToggleUI(_self: QuestUIController)
     MainFrame.Visible = not MainFrame.Visible
     SoundUtils.PlaySound("rbxassetid://6895079853", 0.5)
 end
 
-function QuestUIController.RenderQuests(self: any, questsData: {[string]: any})
+function QuestUIController.RenderQuests(self: QuestUIController, questsData: {[string]: QuestCardClass.QuestSnapshot})
     self._cardsTrove:Clean()
     self._trackerTrove:Clean()
     local QuestService = Knit.GetService("QuestService")
@@ -88,7 +95,7 @@ function QuestUIController.RenderQuests(self: any, questsData: {[string]: any})
 end
 
 -- // Knit Lifecycle
-function QuestUIController.KnitStart(self: any)
+function QuestUIController.KnitStart(self: QuestUIController)
     local playerGui = Players.LocalPlayer:WaitForChild("PlayerGui")
     QuestGui = playerGui:WaitForChild("QuestGui") :: ScreenGui
     MainFrame = QuestGui:WaitForChild("MainFrame") :: Frame
@@ -117,12 +124,6 @@ function QuestUIController.KnitStart(self: any)
     QuestService.QuestUpdated:Connect(function(quests)
         self:RenderQuests(quests)
     end)
-end
-
-function QuestUIController.KnitInit(self: any)
-    self._systemTrove = Trove.new()
-    self._cardsTrove = Trove.new()
-    self._trackerTrove = Trove.new()
 end
 
 Knit.CreateController(QuestUIController)

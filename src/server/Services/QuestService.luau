@@ -96,24 +96,24 @@ function QuestService.ProcessAction(self: QuestService, player: Player, actionTy
 end
 
 -- // Client Methods
-function QuestService.Client.GetActiveQuests(self: any, player: Player)
+function QuestService.Client.GetActiveQuests(_client: typeof(QuestService.Client), player: Player)
     local elapsed = 0
     while not DataService:GetProfile(player) and player:IsDescendantOf(Players) and elapsed < 10 do
         task.wait(0.1)
         elapsed += 0.1
     end
-    return self.Server:GetSerializedQuests(player)
+    return QuestService:GetSerializedQuests(player)
 end
 
-function QuestService.Client.GetCoins(self: any, player: Player)
+function QuestService.Client.GetCoins(_client: typeof(QuestService.Client), player: Player)
     local profile = DataService:GetProfile(player)
     return profile and profile.Data.coins or 0
 end
 
-function QuestService.Client.ClaimReward(self: any, player: Player, questId: string): boolean
+function QuestService.Client.ClaimReward(_client: typeof(QuestService.Client), player: Player, questId: string): boolean
     assert(typeof(questId) == "string", "Invalid questId type")
     
-    local quests = self.Server:GetPlayerQuests(player)
+    local quests = QuestService:GetPlayerQuests(player)
     if not quests or not quests[questId] then return false end
     
     local quest = quests[questId]
@@ -121,15 +121,15 @@ function QuestService.Client.ClaimReward(self: any, player: Player, questId: str
     
     local config = QuestConfig.quests[questId]
     quest.isClaimed = true
-    self.Server:SavePlayerQuests(player)
+    QuestService:SavePlayerQuests(player)
     
     local profile = DataService:GetProfile(player)
     if profile and config.rewards.coins then
         profile.Data.coins = (profile.Data.coins or 0) + config.rewards.coins
-        self.CoinsUpdated:Fire(player, profile.Data.coins)
+        QuestService.Client.CoinsUpdated:Fire(player, profile.Data.coins)
     end
     
-    self.Server.Client.QuestUpdated:Fire(player, self.Server:GetSerializedQuests(player))
+    QuestService.Client.QuestUpdated:Fire(player, QuestService:GetSerializedQuests(player))
     return true
 end
 

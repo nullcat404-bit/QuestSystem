@@ -8,22 +8,17 @@ local CollectionService = game:GetService("CollectionService")
 local Enemy = {}
 Enemy.__index = Enemy
 
--- // Types
-type self = {
-    id: string,
-    model: Model?,
-    spawnCFrame: CFrame?,
-}
-export type Enemy = typeof(setmetatable({} :: self, Enemy))
-
 -- // Constructor
-function Enemy.new(id: string, spawnCFrame: CFrame?): Enemy
-    local self = setmetatable({} :: any, Enemy)
-    self.id = id
-    self.model = nil
-    self.spawnCFrame = spawnCFrame
+function Enemy.new(id: string, spawnCFrame: CFrame?)
+    local self = setmetatable({
+        id = id,
+        model = nil :: Model?,
+        spawnCFrame = spawnCFrame,
+    }, Enemy)
     return self
 end
+
+export type Enemy = typeof(Enemy.new(""))
 
 -- // Internal Methods
 function Enemy._getTemplate(self: Enemy): Model?
